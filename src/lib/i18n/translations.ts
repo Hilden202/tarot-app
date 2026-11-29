@@ -11,6 +11,9 @@ type TranslationSchema = {
 		title: string;
 		intro: string;
 		questionLabel: string;
+		questionSourceLabel: string;
+		customQuestion: string;
+		suggestedQuestion: string;
 		questionPlaceholder: string;
 		drawButton: (count: number) => string;
 		resetButton: string;
@@ -100,6 +103,9 @@ export const translations: Record<Lang, TranslationSchema> = {
 			intro:
 				'Ställ en fråga, dra dina kort och få en reflekterande tolkning direkt. Ingen spådom – bara ett nytt perspektiv.',
 			questionLabel: 'Din fråga:',
+			questionSourceLabel: 'Hur vill du välja fråga?',
+			customQuestion: 'Skriv egen fråga',
+			suggestedQuestion: 'Bläddra bland frågor',
 			questionPlaceholder: 'Vad vill du få vägledning kring just nu?',
 			drawButton: (count: number) => `Dra ${count} kort`,
 			resetButton: 'Ny dragning',
@@ -215,6 +221,9 @@ Fokusera på det övergripande temat, hur korten samspelar och vilken väglednin
 			intro:
 				'Ask a question, draw your cards and get a reflective interpretation instantly. No predictions — just a new perspective.',
 			questionLabel: 'Your question:',
+			questionSourceLabel: 'How would you like to choose a question?',
+			customQuestion: 'Write your own',
+			suggestedQuestion: 'Browse questions',
 			questionPlaceholder: 'What would you like guidance on right now?',
 			drawButton: (count: number) => `Draw ${count} cards`,
 			resetButton: 'New reading',
