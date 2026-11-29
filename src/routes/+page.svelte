@@ -29,8 +29,9 @@
 	let dealtIds = new Set<string>();
 	let imageReadyIds = new Set<string>();
 
+	let questionSource: 'custom' | 'suggested' = 'custom';
+	let customQuestionDraft = '';
 	let selectedSuggestionIndex: number | null = null;
-	// Tracks whether the current question was auto-filled from suggestions
 	let scrollQuestionIndex = 0;
 
 	let previousCardCount: 1 | 2 | 3 = cardCount;
@@ -263,7 +264,7 @@
 
 	// If a suggestion is selected, keep the question synced with
 	// the current language and spread size (same index, new text)
-	$: if (selectedSuggestionIndex !== null) {
+	$: if (questionSource === 'suggested' && selectedSuggestionIndex !== null) {
 		$tarotSession.question = t.questions[cardCount][selectedSuggestionIndex];
 	}
 
@@ -271,7 +272,7 @@
 		// If the spread size changes and the question was auto-filled,
 		// clear it to avoid mismatched spread/question context
 		if (selectedSuggestionIndex !== null) {
-			$tarotSession.question = '';
+			if (questionSource === 'suggested') $tarotSession.question = '';
 			selectedSuggestionIndex = null;
 		}
 		scrollQuestionIndex = 0;
@@ -280,9 +281,22 @@
 
 	// Removed reactive block for allCardsFlipped && !isLoading && hasDrawn && hasFetched
 
+	function selectQuestionSource(source: 'custom' | 'suggested') {
+		if (source === questionSource) return;
+
+		if (questionSource === 'custom') customQuestionDraft = $tarotSession.question;
+		questionSource = source;
+		$tarotSession.question = source === 'custom' ? customQuestionDraft : '';
+		if (source === 'suggested' && selectedSuggestionIndex !== null) {
+			scrollQuestionIndex = selectedSuggestionIndex;
+		}
+	}
+
 	function resetDraw() {
 		stopTyping();
 		$tarotSession = createTarotSession();
+		questionSource = 'custom';
+		customQuestionDraft = '';
 		selectedSuggestionIndex = null;
 		scrollQuestionIndex = 0;
 		isDealing = false;
@@ -578,18 +592,42 @@
 						</div>
 					{/if}
 
-					<label>
-						<span>{t.page.questionLabel}</span>
-						<textarea
-							bind:value={$tarotSession.question}
-							on:input={() => {
-								selectedSuggestionIndex = null;
-							}}
-							placeholder={t.page.questionPlaceholder}
-							disabled={$tarotSession.hasDrawn || isDealing}
-						></textarea>
-					</label>
 					{#if !$tarotSession.hasDrawn && !isDealing}
+						<fieldset class="question-source">
+							<legend>{t.page.questionSourceLabel}</legend>
+							<div class="question-source-options">
+								<label class:active={questionSource === 'custom'}>
+									<input
+										type="radio"
+										name="question-source"
+										checked={questionSource === 'custom'}
+										on:change={() => selectQuestionSource('custom')}
+									/>
+									{t.page.customQuestion}
+								</label>
+								<label class:active={questionSource === 'suggested'}>
+									<input
+										type="radio"
+										name="question-source"
+										checked={questionSource === 'suggested'}
+										on:change={() => selectQuestionSource('suggested')}
+									/>
+									{t.page.suggestedQuestion}
+								</label>
+							</div>
+						</fieldset>
+					{/if}
+
+					{#if $tarotSession.hasDrawn || isDealing || questionSource === 'custom'}
+						<label>
+							<span>{t.page.questionLabel}</span>
+							<textarea
+								bind:value={$tarotSession.question}
+								placeholder={t.page.questionPlaceholder}
+								disabled={$tarotSession.hasDrawn || isDealing}
+							></textarea>
+						</label>
+					{:else}
 						<div class="suggestions">
 							<TarotScroll
 								questions={visibleQuestions}
@@ -610,6 +648,14 @@
 									selectedSuggestionIndex = event.detail.index;
 								}}
 							/>
+							<div aria-live="polite">
+								{#if selectedSuggestionIndex !== null}
+									<p class="chosen-question">
+										<strong>{t.page.questionLabel}</strong>
+										{$tarotSession.question}
+									</p>
+								{/if}
+							</div>
 						</div>
 					{/if}
 				</div>
@@ -875,6 +921,47 @@
 		width: 100%;
 		max-width: 420px;
 		text-align: left;
+	}
+
+	.question-source {
+		margin: 0.85rem 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.question-source legend {
+		margin-bottom: 0.45rem;
+		font-weight: 600;
+	}
+
+	.question-source-options {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+
+	.question-source-options label {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.55rem;
+		border: 1px solid var(--muted-color);
+		border-radius: 8px;
+		cursor: pointer;
+	}
+
+	.question-source-options label.active {
+		background: var(--surface-color);
+		border-color: var(--accent-light);
+	}
+
+	.question-source-options input {
+		margin: 0;
+		accent-color: var(--accent-light);
+	}
+
+	.chosen-question {
+		margin: 0.75rem 0 0;
 	}
 
 	.question textarea {
