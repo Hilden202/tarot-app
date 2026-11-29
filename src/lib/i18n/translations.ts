@@ -20,6 +20,8 @@ type TranslationSchema = {
 		cardCountLabel: (count: number) => string;
 		progress: (flipped: number, total: number) => string;
 		modeLabel: string;
+		modeHint: string;
+		readingLoading: string;
 		modeSoft: string;
 		modeDirect: string;
 		deckButton: string;
@@ -113,9 +115,11 @@ export const translations: Record<Lang, TranslationSchema> = {
 			cardCountLabel: (count: number) => (count === 1 ? '1 kort' : `${count} kort`),
 
 			progress: (flipped: number, total: number) => `${flipped} / ${total} kort uppvända`,
-			modeLabel: 'Hur vill du höra detta?',
-			modeSoft: 'Mjukt',
-			modeDirect: 'Rakt',
+			modeLabel: 'Välj hur du vill få din tolkning',
+			modeHint: 'Välj en mjuk, reflekterande tolkning eller ett rakare svar på din fråga.',
+			readingLoading: 'Tolkar korten…',
+			modeSoft: 'Mjuk tolkning',
+			modeDirect: 'Rakt svar',
 			deckButton: 'Kortlek'
 		},
 		deck: {
@@ -231,9 +235,11 @@ Fokusera på det övergripande temat, hur korten samspelar och vilken väglednin
 			cardCountLabel: (count: number) => (count === 1 ? '1 card' : `${count} cards`),
 
 			progress: (flipped: number, total: number) => `${flipped} / ${total} cards revealed`,
-			modeLabel: 'How do you want to hear this?',
-			modeSoft: 'Soft',
-			modeDirect: 'Direct',
+			modeLabel: 'Choose your reading style',
+			modeHint: 'Choose a gentle, reflective reading or a more direct answer to your question.',
+			readingLoading: 'Reading the cards…',
+			modeSoft: 'Gentle reading',
+			modeDirect: 'Direct answer',
 			deckButton: 'Deck'
 		},
 		deck: {

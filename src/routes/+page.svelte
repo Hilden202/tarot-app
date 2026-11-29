@@ -663,23 +663,14 @@
 					<Button on:click={newCards} disabled={!$tarotSession.question.trim() || isDealing}>
 						{t.page.drawButton(cardCount)}
 					</Button>
-				{:else}
-					<Button variant="ghost" on:click={resetDraw}>
-						{t.page.resetButton}
-					</Button>
 				{/if}
-
-				<div class="secondary-actions">
-					<Button variant="subtle" on:click={() => goto('/deck')}>
-						{t.page.deckButton}
-					</Button>
-				</div>
 			</div>
 		</section>
 		{#if allCardsFlipped}
-			<section class="prompt">
+			<section class="prompt" aria-labelledby="reading-style-heading">
 				<div class="mode-select">
-					<p>{t.page.modeLabel}</p>
+					<h2 id="reading-style-heading">{t.page.modeLabel}</h2>
+					<p>{t.page.modeHint}</p>
 
 					<div class="mode-buttons">
 						<Button
@@ -687,7 +678,7 @@
 							disabled={isLoading}
 							variant={$tarotSession.mode === 'soft' && hasSelectedMode ? 'primary' : 'ghost'}
 						>
-							😇 {t.page.modeSoft}
+							{t.page.modeSoft}
 						</Button>
 
 						<Button
@@ -695,13 +686,13 @@
 							disabled={isLoading}
 							variant={$tarotSession.mode === 'direct' && hasSelectedMode ? 'primary' : 'ghost'}
 						>
-							😈 {t.page.modeDirect}
+							{t.page.modeDirect}
 						</Button>
 					</div>
 				</div>
 
 				{#if isLoading && !$tarotSession.interpretation && !error}
-					<p class="loading">Läser av korten...</p>
+					<p class="loading" role="status">{t.page.readingLoading}</p>
 				{/if}
 
 				{#if $tarotSession.interpretation && !error}
@@ -719,6 +710,20 @@
 				{/if}
 			</section>
 		{/if}
+		<div class="controls">
+			<div class="control-inner">
+				{#if $tarotSession.hasDrawn}
+					<Button variant="ghost" on:click={resetDraw}>
+						{t.page.resetButton}
+					</Button>
+				{/if}
+				<div class="secondary-actions">
+					<Button variant="subtle" on:click={() => goto('/deck')}>
+						{t.page.deckButton}
+					</Button>
+				</div>
+			</div>
+		</div>
 	</div>
 </div>
 
@@ -1008,13 +1013,18 @@
 		justify-content: center;
 	}
 
-	.mode-buttons button {
-		flex: 1;
-		max-width: 180px;
+	.mode-select h2 {
+		margin: 0;
+		font-size: 1.25rem;
 	}
 
-	.mode-buttons button.active {
-		outline: 1px solid var(--accent-light);
-		background: var(--surface-color);
+	.mode-select p {
+		margin: 0;
+		color: var(--muted-color);
+	}
+
+	.mode-buttons :global(button) {
+		flex: 1;
+		max-width: 200px;
 	}
 </style>
