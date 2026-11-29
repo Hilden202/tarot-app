@@ -3,6 +3,7 @@ export type TarotInterpretRequest = {
   cards: string[];
   language: string;
   mode?: 'soft' | 'direct';
+  drawnAtUtc?: string;
 };
 
 export type TarotInterpretResponse = {

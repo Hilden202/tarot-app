@@ -359,6 +359,7 @@
 		// 🔥 reset in-flight preload so it does not block draw priority
 		isDeckPreloadInFlight = false;
 		$tarotSession.drawId++;
+		$tarotSession.drawnAtUtc = new Date().toISOString();
 		dealtIds = new Set<string>();
 		imageReadyIds = new Set<string>();
 		isReady = false;
@@ -461,7 +462,8 @@
 				question: $tarotSession.question,
 				cards: $tarotSession.selectedCards.map((c) => c.shortName),
 				language: lang,
-				mode: selectedMode
+				mode: selectedMode,
+				drawnAtUtc: $tarotSession.drawnAtUtc
 			});
 
 			if (activeFetchKey !== interpretationKey) {

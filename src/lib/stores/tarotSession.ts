@@ -11,6 +11,7 @@ export type TarotSession = {
 	interpretationCache: Record<string, Record<string, string>>;
 	mode: TarotMode | null;
 	drawId: number;
+	drawnAtUtc?: string;
 	hasDrawn: boolean;
 };
 
