@@ -39,7 +39,7 @@
 	"${question}"
 
 	${t.prompt.cardsIntro(cards.length)}
-	${cards.map((c) => `- ${c.fullTitle}`).join('\n')}
+	${cards.map((c) => `- ${c.fullTitle}: ${c.meaning[$language ?? 'sv']}`).join('\n')}
 
 	${getInterpretationFrame(cards.length)}
 

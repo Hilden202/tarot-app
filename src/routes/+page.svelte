@@ -461,6 +461,7 @@
 			const result = await interpretTarot({
 				question: $tarotSession.question,
 				cards: $tarotSession.selectedCards.map((c) => c.shortName),
+				cardMeanings: $tarotSession.selectedCards.map((c) => c.meaning[lang]),
 				language: lang,
 				mode: selectedMode,
 				drawnAtUtc: $tarotSession.drawnAtUtc

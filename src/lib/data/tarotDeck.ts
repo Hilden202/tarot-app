@@ -15,6 +15,7 @@ export type TarotCardData = {
     suit?: Suit;
     element: Element;
     keywords: string[];
+    meaning: { sv: string; en: string };
     image: string;
 };
 
@@ -34,6 +35,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Luft",
         keywords: ["början", "frihet", "tillit", "språng", "potential"],
+        meaning: {
+            sv: "Ett första steg ut i det okända, med nyfikenhet nog att börja innan allt är klart.",
+            en: "A first step into the unknown, with enough curiosity to begin before everything is certain."
+        },
         image: "0_TheFool.png"
     },
 
@@ -45,6 +50,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Luft",
         keywords: ["vilja", "manifestation", "fokus", "skapande"],
+        meaning: {
+            sv: "Använd det du redan har för att ge en idé form. Fokus gör skillnad när möjligheterna är många.",
+            en: "Use what is already at hand to give an idea shape. Focus matters when there are many possibilities."
+        },
         image: "I_TheMagician.png"
     },
 
@@ -56,6 +65,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Vatten",
         keywords: ["intuition", "inre visdom", "mysterium", "stillhet"],
+        meaning: {
+            sv: "Stillhet gör det lättare att urskilja en känsla som ännu inte fått ord.",
+            en: "Stillness makes it easier to notice a feeling that has yet to find words."
+        },
         image: "II_TheHighPriestess.png"
     },
 
@@ -67,6 +80,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Jord",
         keywords: ["näring", "kreativitet", "omsorg", "överflöd"],
+        meaning: {
+            sv: "Det som får omsorg får också växa. Lägg märke till vad som ger dig näring tillbaka.",
+            en: "What receives care can grow. Notice what nourishes you in return."
+        },
         image: "III_TheEmpress.png"
     },
 
@@ -78,6 +95,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Eld",
         keywords: ["struktur", "ledning", "stabilitet", "ansvar"],
+        meaning: {
+            sv: "En tydlig ram kan göra det lättare att handla. Se vilket ansvar som faktiskt är ditt.",
+            en: "A clear structure can make action easier. Notice which responsibility is yours to carry."
+        },
         image: "IV_TheEmperor.png"
     },
 
@@ -89,6 +110,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Jord",
         keywords: ["tradition", "värderingar", "lära", "andlig väg"],
+        meaning: {
+            sv: "En tradition kan ge stöd eller bli något att ompröva. Fråga vad du vill ta med dig vidare.",
+            en: "A tradition can offer support or invite reconsideration. Ask what you want to carry forward."
+        },
         image: "V_TheHierophant.png"
     },
 
@@ -100,6 +125,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Luft",
         keywords: ["val", "relation", "harmoni", "autenticitet"],
+        meaning: {
+            sv: "Ett viktigt val visar vilka värden du vill leva efter, särskilt när människor drar åt olika håll.",
+            en: "An important choice reveals the values you want to live by, especially when people want different things."
+        },
         image: "VI_TheLovers.png"
     },
 
@@ -111,6 +140,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Eld",
         keywords: ["driv", "kontroll", "framgång", "viljestyrka"],
+        meaning: {
+            sv: "Framåtrörelse kräver riktning. Samla motstridiga drivkrafter kring ett mål du själv valt.",
+            en: "Moving forward takes direction. Bring opposing impulses together around a goal you chose."
+        },
         image: "VII_TheChariot.png"
     },
 
@@ -122,6 +155,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Eld",
         keywords: ["mod", "inre styrka", "tålamod", "medkänsla"],
+        meaning: {
+            sv: "Styrka kan vara att ge en stark reaktion tid, så att du kan möta den med tålamod.",
+            en: "Strength can mean giving a strong reaction time so you can meet it with patience."
+        },
         image: "VIII_Strength.png"
     },
 
@@ -133,6 +170,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Jord",
         keywords: ["reflektion", "ensamhet", "sökande", "insikt"],
+        meaning: {
+            sv: "En stund för dig själv kan göra det lättare att höra vad du faktiskt tycker.",
+            en: "Time alone can make it easier to hear what you actually think."
+        },
         image: "IX_TheHermit.png"
     },
 
@@ -144,6 +185,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Luft",
         keywords: ["cykler", "förändring", "öde", "timing"],
+        meaning: {
+            sv: "Ett skede håller på att vända. Se vilka möjligheter den nya rytmen öppnar.",
+            en: "A cycle is turning. Notice what the change in rhythm makes possible."
+        },
         image: "X_WheelOfFortune.png"
     },
 
@@ -155,6 +200,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Luft",
         keywords: ["sanning", "balans", "ansvar", "klarhet"],
+        meaning: {
+            sv: "Väg in både vad som hände och vem som bär följderna. En rättvis bedömning kräver båda.",
+            en: "Consider what happened and who bears the consequences. A fair judgment needs both."
+        },
         image: "XI_Justice.png"
     },
 
@@ -166,6 +215,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Vatten",
         keywords: ["perspektiv", "uppoffring", "paus", "acceptans"],
+        meaning: {
+            sv: "En paus kan göra en låst situation synlig från en ny vinkel.",
+            en: "A pause can reveal a new angle on a situation that feels stuck."
+        },
         image: "XII_TheHangedMan.png"
     },
 
@@ -177,6 +230,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Vatten",
         keywords: ["slut", "förvandling", "pånyttfödelse"],
+        meaning: {
+            sv: "Ett avslut förändrar vad som kan ta plats härnäst. Ge det som är över utrymme att ta slut.",
+            en: "An ending changes what can come next. Give what has run its course room to end."
+        },
         image: "XIII_Death_Veil.png"
     },
 
@@ -188,6 +245,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Eld",
         keywords: ["balans", "harmoni", "integration"],
+        meaning: {
+            sv: "Två olika krafter kan fungera tillsammans när du hittar en takt och ett sätt som passar båda.",
+            en: "Two different forces can work together when you find a pace and approach that suit both."
+        },
         image: "XIV_Alchemy_InnerSun_Nocturne.png"
     },
 
@@ -199,6 +260,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Jord",
         keywords: ["bundenhet", "beroende", "skugga"],
+        meaning: {
+            sv: "Titta på vad som lockar dig att upprepa ett mönster, även när det börjat kosta mer än det ger.",
+            en: "Look at what draws you back to a pattern, even when it has started to cost more than it gives."
+        },
         image: "XV_TheDevil_MirrorOfDesire.png"
     },
 
@@ -210,6 +275,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Eld",
         keywords: ["kollaps", "sanning", "uppvaknande"],
+        meaning: {
+            sv: "När ett invant stöd faller bort syns det tydligare vad som faktiskt bar upp situationen.",
+            en: "When familiar support gives way, it becomes clearer what was really holding things up."
+        },
         image: "XVI_TheTower.png"
     },
 
@@ -221,6 +290,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Luft",
         keywords: ["hopp", "läkning", "tro"],
+        meaning: {
+            sv: "Hoppet kan återvända i liten skala. Lägg märke till det som hjälper dig att återhämta dig.",
+            en: "Hope can return on a small scale. Notice what helps you recover."
+        },
         image: "XVII_TheStar.png"
     },
 
@@ -232,6 +305,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Vatten",
         keywords: ["intuition", "illusion", "drömmar"],
+        meaning: {
+            sv: "I osäkerhet kan drömmar och farhågor färga samma intryck. Ge bilden tid att klarna.",
+            en: "In uncertainty, dreams and fears can color the same impression. Give the picture time to clear."
+        },
         image: "XVIII_TheMoon.png"
     },
 
@@ -243,6 +320,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Eld",
         keywords: ["glädje", "klarhet", "livskraft"],
+        meaning: {
+            sv: "Något blir lättare att se och uppskatta. Dela glädjen där den faktiskt finns.",
+            en: "Something becomes easier to see and appreciate. Share the joy where you find it."
+        },
         image: "XIX_TheSun.png"
     },
 
@@ -254,6 +335,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Luft",
         keywords: ["uppvaknande", "förlåtelse", "kallelse"],
+        meaning: {
+            sv: "Ett nytt perspektiv kan förändra hur du ser på det som varit och vad du känner dig kallad att göra.",
+            en: "A new perspective can change how you see the past and what you feel called to do."
+        },
         image: "XX_TheAeon.png"
     },
 
@@ -265,6 +350,10 @@ export const tarotDeck: TarotCardData[] = [
         arcana: "Major",
         element: "Jord",
         keywords: ["helhet", "fullbordan", "integration"],
+        meaning: {
+            sv: "En etapp är hel nog att avsluta. Se vad du lärt dig av att få delarna att hänga ihop.",
+            en: "A stage is complete enough to close. Notice what you learned by bringing its parts together."
+        },
         image: "XXI_TheUniverse.png"
     },
 
@@ -281,6 +370,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["kärlek", "känsla", "öppning"],
+        meaning: {
+            sv: "En känslomässig öppning börjar med att ge plats åt något som redan rör sig i dig.",
+            en: "An emotional opening begins by making room for something already stirring in you."
+        },
         image: "1_AceOfCupsInTheNorth.png"
     },
     {
@@ -292,6 +385,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["relation", "ömsesidighet"],
+        meaning: {
+            sv: "Ömsesidighet märks i vad båda ger, tar emot och vågar visa.",
+            en: "Reciprocity shows in what both people give, receive, and dare to reveal."
+        },
         image: "2_TwoOfCupsLove.png"
     },
     {
@@ -303,6 +400,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["glädje", "firande"],
+        meaning: {
+            sv: "Delad glädje och stöd kan växa när du låter andra vara med i det som betyder något.",
+            en: "Shared joy and support can grow when you let others into what matters."
+        },
         image: "3_ThreeOfCupsOverflowing.png"
     },
     {
@@ -314,6 +415,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["ambivalens", "eftertanke"],
+        meaning: {
+            sv: "När inget riktigt lockar kan det vara värt att urskilja vad du faktiskt saknar.",
+            en: "When little feels appealing, it may help to notice what you genuinely miss."
+        },
         image: "4_FourOfCupsMixedHappiness.png"
     },
     {
@@ -325,6 +430,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["sorg", "förlust"],
+        meaning: {
+            sv: "Besvikelsen förtjänar att kännas. Allt som återstår blir lättare att se när den fått utrymme.",
+            en: "Disappointment deserves to be felt. What remains becomes easier to see once it has had room."
+        },
         image: "5_FiveOfCupsDisappointment.png"
     },
     {
@@ -336,6 +445,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["nostalgi", "oskuldsfullhet"],
+        meaning: {
+            sv: "Ett varmt minne kan visa vilken sorts närhet eller enkelhet du längtar efter idag.",
+            en: "A warm memory can reveal the kind of closeness or simplicity you long for today."
+        },
         image: "6_SixOfCupsHappiness.png"
     },
     {
@@ -347,6 +460,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["förvirring", "val"],
+        meaning: {
+            sv: "Flera lockande bilder tävlar om din uppmärksamhet. Se vilken som har något verkligt bakom sig.",
+            en: "Several appealing possibilities compete for your attention. Look for the one with substance behind it."
+        },
         image: "7_SevenOfCupsIllusionsOfSuccess.png"
     },
     {
@@ -358,6 +475,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["avståndstagande", "sökande"],
+        meaning: {
+            sv: "Att gå vidare kan börja när du erkänner att något du värderat har slutat ge dig det du behöver.",
+            en: "Moving on can begin when you acknowledge that something you valued no longer gives you what you need."
+        },
         image: "8_EightOfCupsFailure.png"
     },
     {
@@ -369,6 +490,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["tillfredsställelse", "lycka"],
+        meaning: {
+            sv: "Njut av det som redan är tillfredsställande och se vilken önskan som faktiskt har infriats.",
+            en: "Enjoy what is already satisfying and notice which wish has actually been fulfilled."
+        },
         image: "9_NineOfCupsFortune.png"
     },
     {
@@ -380,6 +505,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["harmoni", "fullbordan"],
+        meaning: {
+            sv: "Tillhörighet byggs av stunder då människor känner sig hemma med varandra.",
+            en: "Belonging grows in moments when people feel at home with one another."
+        },
         image: "10_TenOfCupsSuccess.png"
     },
 
@@ -392,6 +521,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["känslighet", "intuition"],
+        meaning: {
+            sv: "En oväntad känsla eller idé är värd att möta med nyfikenhet innan du bestämmer vad den betyder.",
+            en: "An unexpected feeling or idea is worth meeting with curiosity before deciding what it means."
+        },
         image: "11_DaughterOfCupsInTheNorthPrincessOfCupsBrigid.png"
     },
     {
@@ -403,6 +536,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["idealism", "romantik"],
+        meaning: {
+            sv: "Låt en känsla visa riktningen och pröva sedan hur den kan ta form i en handling.",
+            en: "Let a feeling point the way, then explore how it might become an action."
+        },
         image: "12_SonOfCupsInTheNorthPrinceOfCupsParsival.png"
     },
     {
@@ -414,6 +551,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["omsorg", "medkänsla"],
+        meaning: {
+            sv: "Lyhördhet hjälper dig att ta in en känsla och ge den utrymme med varsamhet.",
+            en: "Sensitivity helps you take in a feeling and make room for it with care."
+        },
         image: "13_MotherOfCupsInTheNorthQueenOfCupsVenusOfWillendorf.png"
     },
     {
@@ -425,6 +566,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Cups",
         element: "Vatten",
         keywords: ["emotionell mognad", "visdom"],
+        meaning: {
+            sv: "Känslomässig stadga gör det möjligt att vara närvarande också när andra känner starkt.",
+            en: "Emotional steadiness makes it possible to remain present when others feel strongly."
+        },
         image: "14_FatherOfCupsInTheNorthKingOfCupsOdin.png"
     },
 
@@ -439,6 +584,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["inspiration", "impuls", "skaparkraft"],
+        meaning: {
+            sv: "En gnista har tänts. Ett litet konkret försök visar om den bär vidare.",
+            en: "A spark has caught. A small, concrete attempt shows whether it can carry further."
+        },
         image: "1_AceOfWandsInTheEast.png"
     },
     {
@@ -450,6 +599,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["vilja", "riktning"],
+        meaning: {
+            sv: "Du har energi att gå vidare. Välj först vilken riktning som är värd den.",
+            en: "You have energy to move forward. First choose the direction worth giving it to."
+        },
         image: "2_TwoOfWandsDominion.png"
     },
     {
@@ -461,6 +614,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["tillit", "framåtblick"],
+        meaning: {
+            sv: "Det du satt i rörelse ger en ny utsiktspunkt. Ta in vad som börjar svara tillbaka.",
+            en: "What you set in motion gives you a new vantage point. Notice what starts to respond."
+        },
         image: "3_ThreeOfWandsVirtue.png"
     },
     {
@@ -472,6 +629,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["stabilitet", "grund"],
+        meaning: {
+            sv: "Stanna upp vid en gemensam milstolpe. Det som håller ihop förtjänar att uppmärksammas.",
+            en: "Pause at a shared milestone. What is holding together deserves some attention."
+        },
         image: "4_FourOfWandsPerfection.png"
     },
     {
@@ -483,6 +644,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["friktion", "kamp"],
+        meaning: {
+            sv: "Friktion kan visa vad människor faktiskt vill. Skilj mellan livlig prövning och onödig kamp.",
+            en: "Friction can reveal what people actually want. Distinguish lively testing from needless struggle."
+        },
         image: "5_FiveOfWandsConflict.png"
     },
     {
@@ -494,6 +659,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["erkännande", "framgång"],
+        meaning: {
+            sv: "Ett framsteg blir synligt. Ta emot erkännandet och lägg märke till vad som gjorde det möjligt.",
+            en: "Progress becomes visible. Accept the recognition and notice what made it possible."
+        },
         image: "6_SixOfWandsVictory.png"
     },
     {
@@ -505,6 +674,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["försvar", "integritet"],
+        meaning: {
+            sv: "Att försvara något kostar kraft. Välj vilken gräns du verkligen vill stå kvar vid.",
+            en: "Defending something takes energy. Choose the boundary you genuinely want to hold."
+        },
         image: "7_SevenOfWandsCourage.png"
     },
     {
@@ -516,6 +689,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["rörelse", "tempo"],
+        meaning: {
+            sv: "När tempot stiger hjälper ett tydligt besked dig att ta vara på rörelsen.",
+            en: "When the pace picks up, a clear message helps you make use of the momentum."
+        },
         image: "8_EightOfWandsSwiftness.png"
     },
     {
@@ -527,6 +704,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["uthållighet", "styrka"],
+        meaning: {
+            sv: "Uthållighet kan behöva en paus. Lägg märke till var erfarenheten skyddar dig och var den gör dig vaksam.",
+            en: "Endurance can need a pause. Notice where experience protects you and where it keeps you on guard."
+        },
         image: "9_NineOfWandsPower.png"
     },
     {
@@ -538,6 +719,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["börda", "överansvar"],
+        meaning: {
+            sv: "Se vilka av bördorna du faktiskt behöver bära och vad som kan lämnas eller delas.",
+            en: "Notice which burdens you truly need to carry and what could be set down or shared."
+        },
         image: "10_TenOfWandsOppression.png"
     },
 
@@ -550,6 +735,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["entusiasm", "utforskande"],
+        meaning: {
+            sv: "Leklust gör det lättare att pröva något du ännu inte kan. Börja med det som väcker din energi.",
+            en: "Playfulness makes it easier to try what you have yet to learn. Start with what energizes you."
+        },
         image: "11_DaughterOfWandsInTheEastPrincessOfWandsRadha.png"
     },
     {
@@ -561,6 +750,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["driv", "vision"],
+        meaning: {
+            sv: "Entusiasm får saker i rörelse. Välj ett tydligt steg så att kraften får riktning.",
+            en: "Enthusiasm gets things moving. Choose a clear step to give that energy direction."
+        },
         image: "12_SonOfWandsInTheEastPrinceOfWandsKrishna.png"
     },
     {
@@ -572,6 +765,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["kraft", "självsäkerhet"],
+        meaning: {
+            sv: "Värme och självtillit gör det lättare att ta plats och samtidigt ge andra plats.",
+            en: "Warmth and self-trust help you take up space while making room for others."
+        },
         image: "13_MotherOfWandsInTheEastQueenOfWandsKali.png"
     },
     {
@@ -583,6 +780,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Wands",
         element: "Eld",
         keywords: ["ledarskap", "skapelse"],
+        meaning: {
+            sv: "En tydlig vision kan samla viljor. Den blir starkare när ledarskapet också tar ansvar för följderna.",
+            en: "A clear vision can bring people together. It becomes stronger when leadership owns the consequences."
+        },
         image: "14_FatherOfWandsInTheEastKingOfWandsBrahma.png"
     },
 
@@ -597,6 +798,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["potential", "materia"],
+        meaning: {
+            sv: "En praktisk möjlighet behöver en början du kan göra något med redan nu.",
+            en: "A practical opportunity needs a starting point you can act on now."
+        },
         image: "1_AceOfStonesInTheWest.png"
     },
     {
@@ -608,6 +813,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["balans", "flöde"],
+        meaning: {
+            sv: "När flera saker kräver tid samtidigt hjälper det att se vad som faktiskt går att hålla i balans.",
+            en: "When several things demand time at once, notice what you can realistically keep in balance."
+        },
         image: "2_TwoOfStonesHarmony.png"
     },
     {
@@ -619,6 +828,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["samverkan", "hantverk"],
+        meaning: {
+            sv: "Olika färdigheter kan skapa något hållbart när var och en får bidra med det den kan.",
+            en: "Different skills can create something lasting when each person brings what they do well."
+        },
         image: "3_ThreeOfStonesWork.png"
     },
     {
@@ -630,6 +843,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["kontroll", "trygghet"],
+        meaning: {
+            sv: "Att hålla i sina resurser kan ge trygghet. Se vad som fortfarande har utrymme att röra sig.",
+            en: "Holding onto resources can offer security. Notice what still has room to move."
+        },
         image: "4_FourOfStonesThePowerOfTheEarth.png"
     },
     {
@@ -641,6 +858,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["brist", "prövning"],
+        meaning: {
+            sv: "Brist blir lättare att bära när du ser vilken hjälp som finns nära och vad du faktiskt behöver.",
+            en: "Scarcity becomes easier to bear when you notice nearby support and what you actually need."
+        },
         image: "5_FiveOfStonesMaterialDifficulty.png"
     },
     {
@@ -652,6 +873,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["belöning", "utbyte"],
+        meaning: {
+            sv: "Balansen mellan att ge och ta emot säger något om hur stödet fungerar i praktiken.",
+            en: "The balance between giving and receiving says something about how support works in practice."
+        },
         image: "6_SixOfStonesSuccess.png"
     },
     {
@@ -663,6 +888,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["otålighet", "tvivel"],
+        meaning: {
+            sv: "Gör en avstämning innan du lägger in mer arbete. Vad har börjat växa och vad behöver tid?",
+            en: "Take stock before putting in more work. What has begun to grow, and what needs time?"
+        },
         image: "7_SevenOfStonesFailure.png"
     },
     {
@@ -674,6 +903,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["förfining", "fokus"],
+        meaning: {
+            sv: "Färdighet växer genom små förbättringar. Lägg märke till vilken detalj som är värd nästa försök.",
+            en: "Skill grows through small improvements. Notice which detail is worth the next attempt."
+        },
         image: "8_EightOfStonesKnowledge.png"
     },
     {
@@ -685,6 +918,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["självständighet", "överflöd"],
+        meaning: {
+            sv: "Det du byggt upp kan ge frihet i vardagen. Ge dig tid att märka vad arbetet har gjort möjligt.",
+            en: "What you have built can offer everyday freedom. Take time to notice what the work has made possible."
+        },
         image: "9_NineOfStonesMaterialGain.png"
     },
     {
@@ -696,6 +933,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["arv", "stabilitet"],
+        meaning: {
+            sv: "Trygghet över tid byggs av sådant som flera kan dela, vårda och föra vidare.",
+            en: "Lasting security grows from what people can share, care for, and pass on."
+        },
         image: "10_TenOfStonesRichness.png"
     },
 
@@ -708,6 +949,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["lärande", "tålamod"],
+        meaning: {
+            sv: "Ett konkret försök visar mer än en färdig plan när du fortfarande lär dig grunderna.",
+            en: "A practical first attempt reveals more than a finished plan while you are still learning the basics."
+        },
         image: "11_DaughterOfStonesInTheWestPrincessOfStones.png"
     },
     {
@@ -719,6 +964,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["ansvar", "uthållighet"],
+        meaning: {
+            sv: "Lugna, upprepade steg hjälper dig att bygga något som går att lita på.",
+            en: "Steady, repeated steps help you build something you can rely on."
+        },
         image: "12_SonOfStonesInTheWestPrinceOfStones.png"
     },
     {
@@ -730,6 +979,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["trygghet", "närvaro"],
+        meaning: {
+            sv: "Omsorg kan vara praktisk. Se vilka behov som går att möta med det du redan har nära till hands.",
+            en: "Care can be practical. See which needs you can meet with what is already close at hand."
+        },
         image: "13_MotherOfStonesInTheWestQueenOfStones.png"
     },
     {
@@ -741,6 +994,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Stones",
         element: "Jord",
         keywords: ["auktoritet", "stabilitet"],
+        meaning: {
+            sv: "Stabilitet kommer av att förvalta resurser med tålamod och ta ansvar för det som ska hålla.",
+            en: "Stability comes from managing resources patiently and taking responsibility for what must last."
+        },
         image: "14_FatherOfStonesInTheWestKingOfStones.png"
     },
 
@@ -755,6 +1012,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["klarhet", "sanning"],
+        meaning: {
+            sv: "En klar formulering kan skära igenom förvirringen. Börja med att säga vad du faktiskt ser.",
+            en: "A clear statement can cut through confusion. Begin by naming what you actually see."
+        },
         image: "1_AceOfSwordsInTheSouth.png"
     },
     {
@@ -766,6 +1027,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["balans", "stillhet"],
+        meaning: {
+            sv: "När två alternativ känns låsta kan en saknad uppgift förändra hur du väger dem.",
+            en: "When two options feel deadlocked, one missing piece of information can change how you weigh them."
+        },
         image: "2_TwoOfSwordsPeace.png"
     },
     {
@@ -777,6 +1042,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["sorg", "smärta"],
+        meaning: {
+            sv: "En smärtsam insikt behöver erkännas innan du kan avgöra vad du vill göra med den.",
+            en: "A painful insight needs acknowledgment before you can decide what to do with it."
+        },
         image: "3_ThreeOfSwordsMourning.png"
     },
     {
@@ -788,6 +1057,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["vila", "återhämtning"],
+        meaning: {
+            sv: "Vila kan ge tanken ett utrymme som ännu en ansträngning inte ger.",
+            en: "Rest can give your mind a kind of space that another effort cannot."
+        },
         image: "4_FourOfSwordsTruce.png"
     },
     {
@@ -799,6 +1072,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["förlust", "ego"],
+        meaning: {
+            sv: "En konflikt kan vinnas på ett sätt som lämnar något värdefullt bakom sig. Räkna in den kostnaden.",
+            en: "A conflict can be won at the cost of something valuable. Count that cost."
+        },
         image: "5_FiveOfSwordsDefeat.png"
     },
     {
@@ -810,6 +1087,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["analys", "övergång"],
+        meaning: {
+            sv: "En övergång kan börja innan allt är löst. Se vad du behöver bära med dig vidare.",
+            en: "A transition can begin before everything is resolved. Notice what you need to carry forward."
+        },
         image: "6_SixOfSwordsScience.png"
     },
     {
@@ -821,6 +1102,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["tvivel", "undvikande"],
+        meaning: {
+            sv: "En omväg kan vara klok. Se vad den skyddar och vad du behöver vara uppriktig med.",
+            en: "An indirect route can be wise. Notice what it protects and where you need to be honest."
+        },
         image: "7_SevenOfSwordsUselessness.png"
     },
     {
@@ -832,6 +1117,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["begränsning", "mental låsning"],
+        meaning: {
+            sv: "Skilj mellan gränsen som faktiskt finns och den som vuxit fram i tanken.",
+            en: "Distinguish the boundary that exists from the one that has grown in your thinking."
+        },
         image: "8_EightOfSwordsInterference.png"
     },
     {
@@ -843,6 +1132,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["ångest", "oro"],
+        meaning: {
+            sv: "Oro kan göra ett problem större under tystnad. Sätt ord på det som faktiskt går att undersöka.",
+            en: "Worry can enlarge a problem in silence. Name what you can actually examine."
+        },
         image: "9_NineOfSwordsCruelty.png"
     },
     {
@@ -854,6 +1147,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["kollaps", "slutpunkt"],
+        meaning: {
+            sv: "När en väg har nått sitt slut kan det ge klarhet att sluta kräva mer av den.",
+            en: "When a path has come to an end, clarity can come from asking no more of it."
+        },
         image: "10_TenOfSwordsRuin.png"
     },
 
@@ -866,6 +1163,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["nyfikenhet", "skärpa"],
+        meaning: {
+            sv: "Nyfikenhet och skarpa frågor avslöjar detaljer. Ge dig tid att lyssna på det svar du får.",
+            en: "Curiosity and sharp questions uncover details. Give yourself time to listen to the answer."
+        },
         image: "11_DaughterOfSwordsInTheSouthPrincessOfSwords.png"
     },
     {
@@ -877,6 +1178,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["intellekt", "snabbhet"],
+        meaning: {
+            sv: "En snabb tanke kan ge kraft att handla. Kontrollera vilket problem den egentligen löser.",
+            en: "A quick insight can fuel action. Check which problem it actually solves."
+        },
         image: "12_SonOfSwordsInTheSouthPrinceOfSwordsOsiris.png"
     },
     {
@@ -888,6 +1193,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["klarhet", "ärlighet"],
+        meaning: {
+            sv: "Klarhet och urskillning hjälper dig att sätta en gräns utan att förlora nyanserna.",
+            en: "Clarity and discernment help you set a boundary without losing nuance."
+        },
         image: "13_MotherOfSwordsInTheSouthQueenOfSwordsNut.png"
     },
     {
@@ -899,6 +1208,10 @@ export const tarotDeck: TarotCardData[] = [
         suit: "Swords",
         element: "Luft",
         keywords: ["auktoritet", "logik"],
+        meaning: {
+            sv: "Ett tydligt beslut mår bra av både principer och en öppen blick för fakta.",
+            en: "A clear decision benefits from both principles and an openness to the facts."
+        },
         image: "14_FatherOfSwordsInTheSouthKingOfSwordsRa.png"
     },
 

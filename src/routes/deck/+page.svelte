@@ -99,6 +99,7 @@
 				/>
 				<div class="modal-info">
 					<h2>{selectedCard.fullTitle}</h2>
+				<p>{selectedCard.meaning[currentLang]}</p>
 					<p>
 						<strong>{t.deck.modal.keywords}:</strong>
 						{translatedKeywords.join(', ')}
@@ -255,6 +256,12 @@
 	@media (max-width: 700px) {
 		.modal {
 			grid-template-columns: 1fr;
+			gap: 1rem;
+			padding: 1rem;
+		}
+
+		.modal img {
+			max-height: 42dvh;
 		}
 	}
 </style>

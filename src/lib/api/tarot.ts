@@ -1,6 +1,7 @@
 export type TarotInterpretRequest = {
   question: string;
   cards: string[];
+  cardMeanings?: string[];
   language: string;
   mode?: 'soft' | 'direct';
   drawnAtUtc?: string;

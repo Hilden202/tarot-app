@@ -196,19 +196,16 @@ export const translations: Record<Lang, TranslationSchema> = {
 				one: `Tolka detta kort som ett övergripande budskap kopplat till frågan.
 Fokusera på insikt, riktning och medvetenhet snarare än detaljer eller förutsägelser.`,
 
-				two: `Tolka korten som två perspektiv som belyser frågan från olika håll.
-Fokusera på hur de samspelar, kontrasterar eller kompletterar varandra.`,
-
-				three: `Tolka tarotläggningen som en helhet, inte enbart kort för kort.
-Fokusera på det övergripande temat, hur korten samspelar och vilken vägledning som är relevant för frågan.`
+				two: 'Om frågan har två tydliga delar, tolka ett kort per del i dragordning. Vid en öppen fråga, visa hur båda korten belyser frågan tillsammans.',
+				three: 'Om frågan har tre tydliga delar, tolka ett kort per del i dragordning. Vid en öppen fråga, beskriv en röd tråd genom korten som tar fasta på frågan.'
 			},
 
 			directFrames: {
 				one: `Ge ett rakt budskap kopplat till frågan. Undvik tolkningar som blir för öppna – vad pekar detta tydligt på?`,
 
-				two: `Tolka korten som en spänning eller konflikt. Vad blockerar och vad driver framåt? Var konkret.`,
+				two: `Svara på frågans tydliga delar med ett kort per del. Vid en öppen fråga, ge ett konkret svar som bygger på samspelet mellan korten.`,
 
-				three: `Se helheten och peka ut en tydlig riktning. Vad behöver göras nu, trots tvekan eller motstånd?`
+				three: `Svara på frågans tre delar i dragordning om de är tydliga. Vid en öppen fråga, ge ett rakt svar som knyter ihop de tre korten.`
 			},
 
 			tone: 'Tolkningen ska vara reflekterande, jordnära och stödjande – inte förutsägande eller absolut.',
@@ -472,19 +469,16 @@ Fokusera på det övergripande temat, hur korten samspelar och vilken väglednin
 				one: `Interpret this card as an overall message connected to the question.
 Focus on insight, direction and awareness rather than detailed predictions.`,
 
-				two: `Interpret the cards as two perspectives illuminating the question from different angles.
-Focus on how they interact, contrast or complement each other.`,
-
-				three: `Interpret the tarot reading as a whole, not just card by card.
-Focus on the overall theme, how the cards interact and what guidance is relevant to the question.`
+				two: 'If the question has two clear parts, read one card for each part in draw order. For an open question, show how both cards illuminate it together.',
+				three: 'If the question has three clear parts, read one card for each part in draw order. For an open question, describe a thread through the cards that addresses it.'
 			},
 
 			directFrames: {
 				one: `Give a clear and direct message connected to the question. Avoid overly open interpretation — what does this clearly point to?`,
 
-				two: `Interpret the cards as tension or conflict. What is blocking you and what pushes forward? Be concrete.`,
+				two: `Answer clear parts of the question with one card per part. For an open question, give a concrete answer based on how the cards relate.`,
 
-				three: `Look at the whole and point to a clear direction. What needs to be done now, despite hesitation or resistance?`
+				three: `Answer three clear parts in draw order when the question has them. For an open question, give a direct answer that connects the three cards.`
 			},
 
 			tone: 'The interpretation should be reflective, grounded and supportive — not predictive or absolute.',
