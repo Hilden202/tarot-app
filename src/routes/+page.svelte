@@ -625,10 +625,18 @@
 									? 'Interaktiv tarotrulle med frågor'
 									: 'Interactive tarot scroll of questions'}
 							/>
-							<p class="chosen-question" aria-live="polite">
-								<strong>{t.page.questionLabel}</strong>
-								{$tarotSession.question}
-							</p>
+							<div class="chosen-question">
+								{#each visibleQuestions as preview}
+									<p class="question-sizing" aria-hidden="true">
+										<strong>{t.page.questionLabel}</strong>
+										{preview}
+									</p>
+								{/each}
+								<p aria-live="polite">
+									<strong>{t.page.questionLabel}</strong>
+									{$tarotSession.question}
+								</p>
+							</div>
 						</div>
 					{/if}
 				</div>
@@ -939,7 +947,18 @@
 	}
 
 	.chosen-question {
-		margin: 0.75rem 0 0;
+		display: grid;
+		margin-top: 0.75rem;
+	}
+
+	/* Measure every option at the current width so switching questions keeps the buttons in place. */
+	.chosen-question p {
+		grid-area: 1 / 1;
+		margin: 0;
+	}
+
+	.question-sizing {
+		visibility: hidden;
 	}
 
 	.question textarea {
