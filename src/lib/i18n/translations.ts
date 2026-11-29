@@ -18,6 +18,7 @@ type TranslationSchema = {
 		drawButton: (count: number) => string;
 		resetButton: string;
 		cardCountLabel: (count: number) => string;
+		flipHint: (count: number) => string;
 		progress: (flipped: number, total: number) => string;
 		modeLabel: string;
 		modeHint: string;
@@ -114,7 +115,9 @@ export const translations: Record<Lang, TranslationSchema> = {
 
 			cardCountLabel: (count: number) => (count === 1 ? '1 kort' : `${count} kort`),
 
-			progress: (flipped: number, total: number) => `${flipped} / ${total} kort uppvända`,
+			flipHint: (count: number) =>
+				count === 1 ? 'Tryck på kortet för att vända det' : 'Tryck på korten för att vända dem',
+			progress: (flipped: number, total: number) => `${flipped} av ${total} vända`,
 			modeLabel: 'Välj hur du vill få din tolkning',
 			modeHint: 'Välj en mjuk, reflekterande tolkning eller ett rakare svar på din fråga.',
 			readingLoading: 'Tolkar korten…',
@@ -234,7 +237,9 @@ Fokusera på det övergripande temat, hur korten samspelar och vilken väglednin
 
 			cardCountLabel: (count: number) => (count === 1 ? '1 card' : `${count} cards`),
 
-			progress: (flipped: number, total: number) => `${flipped} / ${total} cards revealed`,
+			flipHint: (count: number) =>
+				count === 1 ? 'Tap the card to reveal it' : 'Tap the cards to reveal them',
+			progress: (flipped: number, total: number) => `${flipped} of ${total} revealed`,
 			modeLabel: 'Choose your reading style',
 			modeHint: 'Choose a gentle, reflective reading or a more direct answer to your question.',
 			readingLoading: 'Reading the cards…',

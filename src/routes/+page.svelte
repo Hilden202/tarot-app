@@ -514,18 +514,22 @@
 		<header class="header">
 			<h1>{t.page.title}</h1>
 
-			<div class="status">
+			<div class="status" aria-live="polite">
 				{#if !$tarotSession.hasDrawn}
 					<p class="intro">{t.page.intro}</p>
 				{:else}
 					<p class="progress">
-						{t.page.progress($tarotSession.flippedIds.size, $tarotSession.selectedCards.length)}
+						{#if $tarotSession.flippedIds.size === 0}
+							{t.page.flipHint($tarotSession.selectedCards.length)}
+						{:else}
+							{t.page.progress($tarotSession.flippedIds.size, $tarotSession.selectedCards.length)}
+						{/if}
 					</p>
 				{/if}
 			</div>
 		</header>
 
-		<section class="cards" class:dealing={isDealing}>
+		<section class="cards" class:dealing={isDealing} class:three-card-spread={cardCount === 3}>
 			{#if !$tarotSession.hasDrawn && !isDealing}
 				<div class="veil-slot">
 					<div class="theVeil">
@@ -790,8 +794,7 @@
 
 	@media (max-width: 600px) {
 		.theVeil {
-			width: 80vw;
-			max-width: 260px;
+			width: min(46vw, 176px);
 
 			filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.32))
 				drop-shadow(0 24px 48px rgba(0, 0, 0, 0.22));
@@ -840,7 +843,12 @@
 
 	@media (max-width: 600px) {
 		.cards {
-			gap: 1rem;
+			--reading-card-width: min(calc((100% - 0.5rem) / 2), 176px);
+			gap: 0.5rem;
+		}
+
+		.cards.three-card-spread {
+			--reading-card-width: min(calc((100% - 1rem) / 3), 148px);
 		}
 	}
 	.card-count {
