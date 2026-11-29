@@ -1,22 +1,12 @@
 <script lang="ts">
-	import { createEventDispatcher, onDestroy } from 'svelte';
-
-	type ScrollEventDetail = {
-		index: number;
-		question: string;
-	};
+	import { onDestroy } from 'svelte';
 
 	export let questions: string[] = [];
 	export let currentIndex = 0;
-	export let hint = 'Swipe to wander, tap to choose';
-	export let title = 'Choose a thread to follow';
+	export let hint = 'Swipe or use the arrows to change questions';
+	export let title = 'Selected question';
 	export let disabled = false;
 	export let ariaLabel = 'Tarot question scroll';
-
-	const dispatch = createEventDispatcher<{
-		change: ScrollEventDetail;
-		select: ScrollEventDetail;
-	}>();
 
 	let dragDistance = 0;
 	let startY = 0;
@@ -25,7 +15,6 @@
 	let lastTime = 0;
 	let velocityY = 0;
 	let pointerActive = false;
-	let moved = false;
 	let stageElement: HTMLDivElement | null = null;
 	let isSettling = false;
 	let animationFrame: ReturnType<typeof setTimeout> | null = null;
@@ -46,10 +35,6 @@
 	$: nextIndex = totalQuestions > 0 ? (currentIndex + 1) % totalQuestions : 0;
 	$: prevQuestion = questions[prevIndex] ?? '';
 	$: nextQuestion = questions[nextIndex] ?? '';
-
-	function emitChange() {
-		dispatch('change', { index: currentIndex, question: currentQuestion });
-	}
 
 	function cycle(step: 1 | -1) {
 		if (disabled || totalQuestions < 2) return;
@@ -78,13 +63,7 @@
 			dragDistance = 0;
 			isSettling = false;
 			animationFrame = null;
-			emitChange();
 		}, settleDuration);
-	}
-
-	function selectCurrent() {
-		if (disabled || isSettling || !currentQuestion) return;
-		dispatch('select', { index: currentIndex, question: currentQuestion });
 	}
 
 	function handlePointerDown(event: PointerEvent) {
@@ -96,7 +75,6 @@
 			inertiaFrame = null;
 		}
 		pointerActive = true;
-		moved = false;
 		dragDistance = 0;
 		startY = event.clientY;
 		startX = event.clientX;
@@ -135,10 +113,6 @@
 			lastTime = now;
 		}
 		const deltaX = event.clientX - startX;
-
-		if (Math.abs(deltaY) > 6 || Math.abs(deltaX) > 6) {
-			moved = true;
-		}
 
 		if (Math.abs(deltaY) > Math.abs(deltaX)) {
 			dragDistance = Math.max(-40, Math.min(40, deltaY * 0.35));
@@ -191,14 +165,12 @@
 			if (dragDistance <= -limit) {
 				dragDistance += limit;
 				currentIndex = (currentIndex + 1 + totalQuestions) % totalQuestions;
-				emitChange();
 			}
 
 			// step backward
 			if (dragDistance >= limit) {
 				dragDistance -= limit;
 				currentIndex = (currentIndex - 1 + totalQuestions) % totalQuestions;
-				emitChange();
 			}
 
 			// stop condition
@@ -225,12 +197,6 @@
 		finishGesture();
 	}
 
-	function handleClick() {
-		if (!moved) {
-			selectCurrent();
-		}
-	}
-
 	function handleKeydown(event: KeyboardEvent) {
 		if (disabled) return;
 
@@ -240,9 +206,6 @@
 		} else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
 			event.preventDefault();
 			cycle(-1);
-		} else if (event.key === 'Enter' || event.key === ' ') {
-			event.preventDefault();
-			selectCurrent();
 		}
 	}
 
@@ -256,12 +219,9 @@
 	<div
 		class:disabled
 		class="tarot-scroll"
-		role="button"
-		tabindex={disabled ? -1 : 0}
+		role="group"
 		aria-label={ariaLabel}
 		aria-disabled={disabled}
-		on:click={handleClick}
-		on:keydown={handleKeydown}
 		on:pointerdown={handlePointerDown}
 		on:pointermove={handlePointerMove}
 		on:pointerup={(e) => finishGesture(e)}
@@ -274,6 +234,7 @@
 
 		<button
 			on:pointerdown|stopPropagation
+			on:keydown={handleKeydown}
 			type="button"
 			class="arrow arrow-up"
 			on:click|stopPropagation={() => cycle(1)}
@@ -323,6 +284,7 @@
 
 		<button
 			on:pointerdown|stopPropagation
+			on:keydown={handleKeydown}
 			type="button"
 			class="arrow arrow-down"
 			on:click|stopPropagation={() => cycle(-1)}
@@ -369,7 +331,7 @@
 		height: 5.2rem;
 		padding: 0.6rem 0.8rem;
 		border-radius: 1.2rem;
-		cursor: pointer;
+		cursor: grab;
 		overflow: hidden;
 		transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
 		transition:

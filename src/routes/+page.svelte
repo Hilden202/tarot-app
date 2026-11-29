@@ -31,7 +31,6 @@
 
 	let questionSource: 'custom' | 'suggested' = 'custom';
 	let customQuestionDraft = '';
-	let selectedSuggestionIndex: number | null = null;
 	let scrollQuestionIndex = 0;
 
 	let previousCardCount: 1 | 2 | 3 = cardCount;
@@ -262,34 +261,21 @@
 
 	$: visibleQuestions = t.questions[cardCount].slice(0, 3);
 
-	// If a suggestion is selected, keep the question synced with
-	// the current language and spread size (same index, new text)
-	$: if (questionSource === 'suggested' && selectedSuggestionIndex !== null) {
-		$tarotSession.question = t.questions[cardCount][selectedSuggestionIndex];
-	}
-
 	$: if (cardCount !== previousCardCount) {
-		// If the spread size changes and the question was auto-filled,
-		// clear it to avoid mismatched spread/question context
-		if (selectedSuggestionIndex !== null) {
-			if (questionSource === 'suggested') $tarotSession.question = '';
-			selectedSuggestionIndex = null;
-		}
 		scrollQuestionIndex = 0;
 		previousCardCount = cardCount;
 	}
 
-	// Removed reactive block for allCardsFlipped && !isLoading && hasDrawn && hasFetched
+	$: if (questionSource === 'suggested' && !$tarotSession.hasDrawn && !isDealing) {
+		$tarotSession.question = visibleQuestions[scrollQuestionIndex] ?? '';
+	}
 
 	function selectQuestionSource(source: 'custom' | 'suggested') {
 		if (source === questionSource) return;
 
 		if (questionSource === 'custom') customQuestionDraft = $tarotSession.question;
 		questionSource = source;
-		$tarotSession.question = source === 'custom' ? customQuestionDraft : '';
-		if (source === 'suggested' && selectedSuggestionIndex !== null) {
-			scrollQuestionIndex = selectedSuggestionIndex;
-		}
+		if (source === 'custom') $tarotSession.question = customQuestionDraft;
 	}
 
 	function resetDraw() {
@@ -297,7 +283,6 @@
 		$tarotSession = createTarotSession();
 		questionSource = 'custom';
 		customQuestionDraft = '';
-		selectedSuggestionIndex = null;
 		scrollQuestionIndex = 0;
 		isDealing = false;
 		isReady = false;
@@ -631,31 +616,19 @@
 						<div class="suggestions">
 							<TarotScroll
 								questions={visibleQuestions}
-								currentIndex={scrollQuestionIndex}
-								title={$language === 'sv' ? 'En fråga att utforska' : 'Choose a thread to follow'}
+								bind:currentIndex={scrollQuestionIndex}
+								title={$language === 'sv' ? 'Vald fråga' : 'Selected question'}
 								hint={$language === 'sv'
-									? 'Svep eller bläddra, tryck för att välja'
-									: 'Swipe or turn, tap to choose'}
+									? 'Svep eller använd pilarna för att byta fråga'
+									: 'Swipe or use the arrows to change questions'}
 								ariaLabel={$language === 'sv'
 									? 'Interaktiv tarotrulle med frågor'
 									: 'Interactive tarot scroll of questions'}
-								on:change={(event) => {
-									scrollQuestionIndex = event.detail.index;
-								}}
-								on:select={(event) => {
-									$tarotSession.question = event.detail.question;
-									scrollQuestionIndex = event.detail.index;
-									selectedSuggestionIndex = event.detail.index;
-								}}
 							/>
-							<div aria-live="polite">
-								{#if selectedSuggestionIndex !== null}
-									<p class="chosen-question">
-										<strong>{t.page.questionLabel}</strong>
-										{$tarotSession.question}
-									</p>
-								{/if}
-							</div>
+							<p class="chosen-question" aria-live="polite">
+								<strong>{t.page.questionLabel}</strong>
+								{$tarotSession.question}
+							</p>
 						</div>
 					{/if}
 				</div>
